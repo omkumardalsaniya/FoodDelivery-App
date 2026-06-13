@@ -31,7 +31,7 @@ export const orders = pgTable("orders", {
   customerName: text("customer_name").notNull(),
   customerPhone: text("customer_phone").notNull(),
   customerAddress: text("customer_address").notNull(),
-  restaurantId: varchar("restaurant_id").notNull().references(() => restaurants.id),
+  restaurantId: varchar("restaurant_id"),
   items: text("items").notNull(), // JSON string of cart items
   subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
   deliveryFee: decimal("delivery_fee", { precision: 10, scale: 2 }).notNull(),
@@ -87,4 +87,5 @@ export type CartItem = {
   price: number;
   quantity: number;
   image: string;
+  restaurantId: string;
 };

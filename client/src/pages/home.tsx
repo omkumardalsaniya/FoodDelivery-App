@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Search, MapPin } from "lucide-react";
 import Navbar from "@/components/navbar";
@@ -19,14 +19,36 @@ export default function Home() {
     queryKey: ["/api/restaurants"],
   });
 
-  const filteredRestaurants = restaurants?.filter(restaurant => {
-    if (searchQuery && !restaurant.name.toLowerCase().includes(searchQuery.toLowerCase())) {
-      return false;
-    }
-    // For now, we'll just show all restaurants regardless of category
-    // In a real app, you'd filter by category based on restaurant cuisine
-    return true;
-  }).sort((a, b) => {
+  // Apply category filter and search
+  const filteredRestaurants = useMemo(() => {
+    const list = restaurants ?? [];
+    const bySearch = list.filter((restaurant) => {
+      if (searchQuery && !restaurant.name.toLowerCase().includes(searchQuery.toLowerCase())) {
+        return false;
+      }
+      return true;
+    });
+
+    // Map category slugs/names to a set of keywords so matching is robust
+    const categoryKeywords: Record<string, string[]> = {
+      "indian": ["indian", "pav", "bhaji", "punjabi", "gujarati", "thali", "masala", "tandoori"],
+      "indian dishes": ["indian", "pav", "bhaji", "punjabi", "gujarati", "thali", "masala", "tandoori"],
+      "fast-food": ["fast food", "burger", "fries", "pizza", "sandwich", "wrap"],
+      "burgers": ["fast food", "burger", "fries", "pizza", "sandwich", "wrap"],
+      "desserts": ["dessert", "sweet", "ice cream", "cake", "brownie", "pastry"],
+      "healthy": ["healthy", "salad", "vegan", "grill", "smoothie", "bowl"],
+    };
+
+    const byCategory = selectedCategory
+      ? bySearch.filter((restaurant) => {
+          const haystack = `${restaurant.name} ${restaurant.cuisine}`.toLowerCase();
+          const key = selectedCategory.toLowerCase();
+          const keywords = categoryKeywords[key] ?? [key];
+          return keywords.some((kw) => haystack.includes(kw));
+        })
+      : bySearch;
+
+    return byCategory.sort((a, b) => {
     switch (sortBy) {
       case "rating":
         return parseFloat(b.rating) - parseFloat(a.rating);
@@ -37,7 +59,15 @@ export default function Home() {
       default:
         return 0;
     }
-  });
+    });
+  }, [restaurants, searchQuery, selectedCategory, sortBy]);
+
+  // Deep-linking: read ?category=... from URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+    if (category) setSelectedCategory(category);
+  }, []);
 
   return (
     <div className="min-h-screen bg-food-light">
@@ -62,20 +92,16 @@ export default function Home() {
                   type="text" 
                   placeholder="Enter your delivery address" 
                   className="flex-1 border-none focus:ring-0 text-gray-700"
-                  defaultValue="123 Main St, New York, NY"
+                  defaultValue="19 Main St,jamnagar-gujarat"
                 />
-                <Button 
-                  className="bg-primary text-white hover:bg-primary/90"
-                  onClick={() => {}}
-                >
-                  <Search className="w-4 h-4" />
-                </Button>
+      
               </div>
             </div>
             
             <div className="hidden md:block">
               <img 
-                src="https://pixabay.com/get/g538736074f0d9afcae15ef7109d36038a1f2cfdb3a40c1d82aa3a8d3ae180ef602d07f9832565af0a78fe19f0508e1283c75eabbf128c2d7243b194e33c235ad_1280.jpg" 
+              //"https://nfcihospitality.com/wp-content/uploads/2024/09/traditional-Indian-Food.jpg" 
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMYnCIfuL7QZZjrKcpa-qYpeYoHfRrBuc0BY-3pDrc-UtMTpcG17PElW0GQYo2Krf_cxY&usqp=CAU"
                 alt="Delicious pizza and food spread" 
                 className="rounded-xl shadow-2xl w-full h-auto"
               />
@@ -94,7 +120,7 @@ export default function Home() {
       <section className="py-12 bg-food-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-8">
-            <h3 className="text-2xl font-bold text-food-dark">Popular Restaurants</h3>
+            <h3 className="text-2xl font-bold text-food-dark">Available...</h3>
             <div className="flex items-center space-x-4">
               <div className="hidden md:block">
                 <Input

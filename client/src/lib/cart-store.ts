@@ -23,16 +23,8 @@ export const useCartStore = create<CartState>()(
       restaurantId: null,
       
       addItem: (item: CartItem, restaurantId: string) => {
-        const { items, restaurantId: currentRestaurantId } = get();
-        
-        // If adding from different restaurant, clear cart
-        if (currentRestaurantId && currentRestaurantId !== restaurantId) {
-          set({ items: [item], restaurantId });
-          return;
-        }
-        
+        const { items } = get();
         const existingItem = items.find(cartItem => cartItem.id === item.id);
-        
         if (existingItem) {
           set({
             items: items.map(cartItem =>
@@ -40,14 +32,14 @@ export const useCartStore = create<CartState>()(
                 ? { ...cartItem, quantity: cartItem.quantity + 1 }
                 : cartItem
             ),
-            restaurantId,
           });
         } else {
           set({
             items: [...items, { ...item, quantity: 1 }],
-            restaurantId,
           });
         }
+        // Do not restrict to one restaurant; allow multi-restaurant carts
+        set({ restaurantId: null });
       },
       
       removeItem: (itemId: string) => {

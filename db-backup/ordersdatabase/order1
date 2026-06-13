@@ -1,0 +1,23 @@
+{
+  "_id": {
+    "$oid": "68dab8d0d6966e0426980de5"
+  },
+  "customerName": "virat kohli",
+  "customerPhone": "99999 98989",
+  "customerAddress":"delhi",
+  "restaurantId": "rest1",
+  "items": "[{\"id\":\"item1\",\"name\":\"Pav Bhaji\",\"price\":180,\"quantity\":1,\"image\":\"https://www.cookwithmanali.com/wp-content/uploads/2018/05/Best-Pav-Bhaji-Recipe.jpg\",\"restaurantId\":\"rest1\"}]",
+  "subtotal": 180,
+  "deliveryFee": 0,
+  "tax": 14.4,
+  "total": 194.4,
+  "status": "confirmed",
+  "estimatedDelivery": "25-35 min",
+  "userId": {
+    "$oid": "68daa3e4de9ce8041ef05a14"
+  },
+  "createdAt": {
+    "$date": "2025-09-29T15:21:08.231Z"
+  },
+  "__v": 0
+}

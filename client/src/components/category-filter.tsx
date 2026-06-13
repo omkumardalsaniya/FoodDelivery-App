@@ -17,7 +17,7 @@ export default function CategoryFilter({ onCategorySelect, selectedCategory }: C
     return (
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-2xl font-bold text-food-dark mb-8">Browse by Category</h3>
+          <h3 className="text-2xl font-bold text-food-dark mb-8">Available items....</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
               <Card key={i} className="p-4 text-center">

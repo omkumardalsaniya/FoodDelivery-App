@@ -34,9 +34,11 @@ export default function Checkout() {
     specialInstructions: "",
   });
 
+  const effectiveRestaurantId = restaurantId ?? (items[0]?.restaurantId ?? null);
+
   const { data: restaurant } = useQuery<Restaurant>({
-    queryKey: [`/api/restaurants/${restaurantId}`],
-    enabled: !!restaurantId,
+    queryKey: effectiveRestaurantId ? [`/api/restaurants/${effectiveRestaurantId}`] : ["/api/restaurants/__none"],
+    enabled: !!effectiveRestaurantId,
   });
 
   const orderMutation = useMutation({
@@ -64,7 +66,7 @@ export default function Checkout() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!restaurantId || items.length === 0) {
+    if (items.length === 0) {
       toast({
         title: "Error",
         description: "Your cart is empty.",
@@ -82,9 +84,10 @@ export default function Checkout() {
       return;
     }
 
+    const inferredRestaurantId = items.length === 1 ? items[0].restaurantId : "mixed";
     const orderData = {
       ...formData,
-      restaurantId,
+      restaurantId: effectiveRestaurantId ?? inferredRestaurantId,
       items: JSON.stringify(items),
       subtotal: getSubtotal().toFixed(2),
       deliveryFee: getDeliveryFee().toFixed(2),

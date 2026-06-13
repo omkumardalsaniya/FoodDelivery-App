@@ -1,0 +1,23 @@
+{
+  "_id": {
+    "$oid": "6917109c52af590c3c0cc334"
+  },
+  "customerName": "vivekpatel",
+  "customerPhone": "9898598985",
+  "customerAddress": "jamnagar city",
+  "restaurantId": "rest3",
+  "items": "[{\"id\":\"item6\",\"name\":\"Classic Cheeseburger\",\"price\":80,\"quantity\":1,\"image\":\"https://images.themodernproper.com/production/posts/2016/ClassicCheeseBurger_9.jpg?w=960&h=960&q=82&fm=jpg&fit=crop&dm=1749310239&s=603ff206b8a47f03f208a894e0667621\",\"restaurantId\":\"rest3\"},{\"id\":\"item4\",\"name\":\"Cappuccino\",\"price\":120,\"quantity\":1,\"image\":\"https://t4.ftcdn.net/jpg/01/16/61/93/360_F_116619399_YA611bKNOW35ffK0OiyuaOcjAgXgKBui.jpg\",\"restaurantId\":\"rest2\"}]",
+  "subtotal": 200,
+  "deliveryFee": 0,
+  "tax": 16,
+  "total": 216,
+  "status": "confirmed",
+  "estimatedDelivery": "25-35 min",
+  "userId": {
+    "$oid": "69170fa652af590c3c0cc331"
+  },
+  "createdAt": {
+    "$date": "2025-11-14T11:21:00.558Z"
+  },
+  "__v": 0
+}

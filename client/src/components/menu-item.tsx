@@ -20,6 +20,7 @@ export default function MenuItemCard({ menuItem }: MenuItemProps) {
         price: parseFloat(menuItem.price),
         quantity: 1,
         image: menuItem.image,
+        restaurantId: menuItem.restaurantId,
       },
       menuItem.restaurantId
     );

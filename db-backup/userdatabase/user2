@@ -1,0 +1,14 @@
+{
+  "_id": {
+    "$oid": "69170fa652af590c3c0cc331"
+  },
+  "name": "vivek patel",
+  "email": "vivekpatel@gmail.com",
+  "password": "$2a$12$D8KkWMeJRxmg5uiayqNSeO6yVTyzw/8gzoqsjjwL.VMhrsufWVLcW",
+  "phone": "9898598985",
+  "address": "jamnagar",
+  "createdAt": {
+    "$date": "2025-11-14T11:16:54.808Z"
+  },
+  "__v": 0
+}

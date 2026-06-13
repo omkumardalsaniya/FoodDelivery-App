@@ -12,7 +12,7 @@ export default function Navbar() {
 
   const navigation = [
     { name: "Restaurants", href: "/" },
-    { name: "Categories", href: "/#categories" },
+    { name: "Categories", href: "/categories" },
     { name: "Orders", href: "/orders" },
   ];
 
@@ -49,9 +49,11 @@ export default function Navbar() {
               </Button>
             </Link>
             
-            <Button className="bg-primary text-white hover:bg-primary/90">
-              Sign In
-            </Button>
+            <Link href="/login">
+              <Button className="bg-primary text-white hover:bg-primary/90">
+                Sign In
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -85,9 +87,11 @@ export default function Navbar() {
                       </a>
                     </Link>
                   ))}
-                  <Button className="bg-primary text-white hover:bg-primary/90 w-full">
-                    Sign In
-                  </Button>
+                  <Link href="/login">
+                    <Button className="bg-primary text-white hover:bg-primary/90 w-full">
+                      Sign In
+                    </Button>
+                  </Link>
                 </div>
               </SheetContent>
             </Sheet>

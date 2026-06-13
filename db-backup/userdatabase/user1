@@ -1,0 +1,14 @@
+{
+  "_id": {
+    "$oid": "68daa3e4de9ce8041ef05a14"
+  },
+  "name": "virat kohli",
+  "email": "virat18@hgmail.com",
+  "password": "$2a$12$Satqar0plGxBHX9sAbOJxeyRTn3FKYngMoNBvWER1aXDhOox199c.",
+  "phone": "99999 98989",
+  "address": "delhi",
+  "createdAt": {
+    "$date": "2025-09-29T15:21:08.231Z"
+  },
+  "__v": 0
+}
